@@ -6,8 +6,8 @@ Use it as the baseline for documentation, conventions, and tooling so new work s
 
 ## Tooling
 
-- Node: `pnpm` + `oxlint` (`.oxlintrc.json`)
-- Python: `uv` + `ruff` (`ruff.toml`)
+- Node: `pnpm` + `oxlint` (`.oxlintrc.json`), type-aware rules and type checking via `oxlint --type-aware --type-check`; strict `tsconfig.base.json` to extend; `vue-tsc` for `.vue`
+- Python: `uv` + `ruff` (`ruff.toml`, annotations required) + `ty` for type checking
 
 Enable the pre-commit hook that enforces them:
 

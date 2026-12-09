@@ -22,6 +22,8 @@ const FORBIDDEN_PACKAGING_FILES = [
 
 const FORBIDDEN_LINTER_CONFIGS = [".flake8", ".isort.cfg", ".pylintrc", "pylintrc"];
 
+const FORBIDDEN_TYPE_CHECKER_CONFIGS = ["mypy.ini", ".mypy.ini", "pyrightconfig.json"];
+
 const CHECKS = [
     { label: "uv lock --check", args: ["lock", "--check"], hint: "Run `uv lock` and commit uv.lock." },
     {
@@ -33,6 +35,11 @@ const CHECKS = [
         label: "ruff format --check",
         args: ["run", "--frozen", "ruff", "format", "--check"],
         hint: "Run `uv run ruff format` (install with `uv add --dev ruff`).",
+    },
+    {
+        label: "ty check",
+        args: ["run", "--frozen", "ty", "check", "--error-on-warning"],
+        hint: "Fix the type errors (install with `uv add --dev ty`). Do not add ignore comments.",
     },
 ];
 
@@ -53,7 +60,7 @@ export async function runPythonToolchainCheck({ rootDir = process.cwd() } = {}) 
     const log = createLogger(TAG);
 
     if (!(await fileExists(path.join(rootDir, PROJECT_MANIFEST_NAME)))) {
-        log.info("No pyproject.toml; skipping uv and ruff checks.");
+        log.info("No pyproject.toml; skipping uv, ruff, and ty checks.");
         return 0;
     }
 
@@ -66,6 +73,12 @@ export async function runPythonToolchainCheck({ rootDir = process.cwd() } = {}) 
     const foreignLinterConfigs = await findExistingFiles(rootDir, FORBIDDEN_LINTER_CONFIGS);
     if (foreignLinterConfigs.length > 0) {
         log.error(`ruff is the only allowed Python linter and formatter. Remove: ${foreignLinterConfigs.join(", ")}`);
+        return 1;
+    }
+
+    const foreignTypeCheckerConfigs = await findExistingFiles(rootDir, FORBIDDEN_TYPE_CHECKER_CONFIGS);
+    if (foreignTypeCheckerConfigs.length > 0) {
+        log.error(`ty is the only allowed Python type checker. Remove: ${foreignTypeCheckerConfigs.join(", ")}`);
         return 1;
     }
 

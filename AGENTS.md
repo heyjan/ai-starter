@@ -11,9 +11,11 @@ Instructions for AI agents working in this repository.
 ## Tooling (mandatory)
 
 - Node: use `pnpm` only. Never use npm, yarn, or bun, and never commit their lockfiles. Commit `pnpm-lock.yaml`.
-- JavaScript/TypeScript linting: use `oxlint` only (`pnpm add -D oxlint`, run `pnpm exec oxlint`). Do not add ESLint. Rules live in `.oxlintrc.json`.
+- JavaScript/TypeScript linting: use `oxlint` only (`pnpm add -D oxlint`, run `pnpm exec oxlint`). Do not add ESLint or Biome. Rules live in `.oxlintrc.json`.
+- TypeScript type checking: `tsconfig.json` must extend `./tsconfig.base.json` (strict). Install `pnpm add -D oxlint-tsgolint typescript` and run `pnpm exec oxlint --type-aware --type-check`. For `.vue` files also run `pnpm exec vue-tsc --noEmit` (needs `typescript@6`).
 - Python: use `uv` only (`uv add`, `uv add --dev`, `uv run`, `uv sync`). Never use pip, poetry, pdm, pipenv, or `requirements.txt`. Commit `uv.lock`.
-- Python linting and formatting: use `ruff` only (`uv add --dev ruff`, run `uv run ruff check` and `uv run ruff format`). Do not add black, flake8, isort, or pylint. Rules live in `ruff.toml`.
+- Python linting and formatting: use `ruff` only (`uv add --dev ruff`, run `uv run ruff check` and `uv run ruff format`). Do not add black, flake8, isort, or pylint. Rules live in `ruff.toml`, including required type annotations (`ANN`).
+- Python type checking: use `ty` only (`uv add --dev ty`, run `uv run ty check --error-on-warning`). Do not add mypy or pyright.
 - Do not disable lint rules, add ignore comments, or loosen configs to make a check pass. Fix the code.
 - Source files are capped at 800 counted lines (blank lines and comments excluded). Include `.vue`. Exclude `tests/`. Split the file; never disable `max-lines`.
 - The pre-commit hook enforces all of the above. Enable it once per clone with `git config core.hooksPath git-hooks`. Never bypass it with `--no-verify`.

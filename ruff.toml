@@ -16,11 +16,12 @@ select = [
     "PTH",
     "RET",
     "ERA",
+    "ANN",
     "RUF",
 ]
 
 [lint.per-file-ignores]
-"tests/**/*.py" = ["S101"]
+"tests/**/*.py" = ["S101", "ANN"]
 
 [format]
 quote-style = "double"
