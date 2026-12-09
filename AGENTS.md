@@ -23,7 +23,7 @@ Instructions for AI agents working in this repository.
 - Never leave credentials, API keys, or secrets in source files.
 - Never commit or push `.env` files.
 - Never read `.env` files.
-- For auth, input, secrets, APIs, and sensitive features, follow `.agents/skills/security-review/SKILL.md`.
+- For auth, input, secrets, APIs, and sensitive features, follow `.agents/skills/security-audit/SKILL.md`.
 
 ## Comments
 

@@ -1,10 +1,10 @@
 ---
-name: security-review
+name: security-audit
 description: Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. Provides comprehensive security checklist and patterns.
 license: MIT
 ---
 
-# Security Review Skill
+# Security Audit Skill
 
 This skill ensures all code follows security best practices and identifies potential vulnerabilities.
 

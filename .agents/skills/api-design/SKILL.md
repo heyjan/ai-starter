@@ -8,7 +8,7 @@ license: MIT
 
 Conventions and best practices for designing consistent, developer-friendly REST APIs.
 
-Auth, secrets, and input handling also follow `.agents/skills/security-review/SKILL.md`. An irreversible contract choice (auth scheme, envelope, versioning) is an ADR, then a link in Arc42 §9. Source comments follow root `AGENTS.md`.
+Auth, secrets, and input handling also follow `.agents/skills/security-audit/SKILL.md`. An irreversible contract choice (auth scheme, envelope, versioning) is an ADR, then a link in Arc42 §9. Source comments follow root `AGENTS.md`.
 
 ## When to Activate
 
@@ -275,7 +275,7 @@ GET /api/v1/data
 X-API-Key: sk_live_abc123
 ```
 
-Store tokens in httpOnly cookies for browsers. See `.agents/skills/security-review/SKILL.md`. Do not put live keys in source.
+Store tokens in httpOnly cookies for browsers. See `.agents/skills/security-audit/SKILL.md`. Do not put live keys in source.
 
 ```typescript
 app.get("/api/v1/orders/:id", async (req, res) => {
