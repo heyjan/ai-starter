@@ -4,7 +4,7 @@ Instructions for AI agents working in this repository.
 
 ## Git workflow
 
-- Always create a new branch for changes. Never commit directly to `main`.
+- Always create a new branch for changes. Never commit directly to `main`. The pre-commit hook blocks commits on `main` and `master` (the initial commit of a new repo is allowed).
 - After a branch is merged, delete it.
 - When a run loops, stalls, or fails repeatedly, follow `.agents/skills/agent-introspection-debugging/SKILL.md` instead of retrying blindly.
 
@@ -40,7 +40,7 @@ Instructions for AI agents working in this repository.
 
 - For PRD, Arc42, and ADRs, follow `docs/AGENTS.md`.
 - To turn a feature or PRD discussion into those files, interview with `.agents/skills/product-capability/SKILL.md`. Do not invent answers.
-- ALWAYS add YAML Frontmatter to any Markdown file created or updated in `docs/`.
+- ALWAYS add YAML Frontmatter to any Markdown file created or updated in `docs/`. The pre-commit hook rejects staged `docs/**/*.md` files with missing fields or values outside the lists below.
 - Required fields for Frontmatter:
 
 ```yaml
