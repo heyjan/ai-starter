@@ -1,4 +1,4 @@
-# leprac
+# ai-starter
 
 This project is for **defining AI best practices**. It is also a **starter template** you can copy to kickstart a new project with those practices in place.
 
