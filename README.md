@@ -20,4 +20,5 @@ git config core.hooksPath git-hooks
 - `CLAUDE.md` and `docs/CLAUDE.md` only import the matching `AGENTS.md` (`@AGENTS.md`). Edit `AGENTS.md`; never copy rules into `CLAUDE.md`.
 - `.claude/settings.json` turns the hard rules into permission denies: no reading or editing `.env` files, no `--no-verify`, no force push, no npm/yarn/bun/pip/poetry/pipenv/pdm.
 - Personal overrides go in `.claude/settings.local.json` or `CLAUDE.local.md` (both git-ignored).
-- Skills live in `.agents/skills/` (mirrored in `.skills/`). Claude Code only auto-loads skills from `.claude/skills/`, so they are not registered as Claude Code skills; `AGENTS.md` references them by path and the agent reads them on demand.
+- Skills live in `.agents/skills/`. `.claude/skills` and `.skills` are relative symlinks to it, so Claude Code (and other harnesses) load the same single copy. Edit only `.agents/skills/`.
+- Windows: symlinks need `git config core.symlinks true` and Developer Mode before cloning, otherwise they check out as plain text files and the skills go missing.

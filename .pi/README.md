@@ -1,6 +1,6 @@
 # .pi — Pi coding agent
 
-This repo works with the [Pi coding agent](https://github.com/earendil-works/pi-coding-agent). Canonical skills live in `.agents/skills/`. The same tree is also under `.skills/` for harnesses that look there.
+This repo works with the [Pi coding agent](https://github.com/earendil-works/pi-coding-agent). Canonical skills live in `.agents/skills/`. `.skills/` and `.claude/skills/` are symlinks to it for harnesses that look there.
 
 Each skill is a directory with `SKILL.md` (name + description frontmatter). In Pi they show up as `/skill:<name>`.
 
@@ -22,7 +22,7 @@ See [Pi skills](https://pi.dev/docs/latest/skills).
 | `api-design` | REST contracts |
 | `agent-introspection-debugging` | Failed or looping agent runs |
 
-Edit `.agents/skills/` first, then copy to `.skills/` if both must stay in sync.
+Edit `.agents/skills/` only. `.skills/` and `.claude/skills/` are symlinks, so there is nothing to copy or sync.
 
 ## Trust and troubleshooting
 
