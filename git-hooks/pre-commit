@@ -10,5 +10,7 @@ ROOT_DIR="$(git rev-parse --show-toplevel 2>/dev/null)" || {
 cd "$ROOT_DIR"
 node scripts/pre-commit/node-toolchain.mjs
 node scripts/pre-commit/python-toolchain.mjs
+node scripts/pre-commit/dead-code-node.mjs
+node scripts/pre-commit/dead-code-python.mjs
 node scripts/pre-commit/line-cap.mjs
 node scripts/pre-commit/pnpm-audit-prod.mjs

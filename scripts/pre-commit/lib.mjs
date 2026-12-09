@@ -93,6 +93,17 @@ export function capturePnpm(args, options) {
     return withPnpm(captureCommand, args, options);
 }
 
+export async function runUv(args, options) {
+    try {
+        return await runCommand("uv", args, options);
+    } catch (error) {
+        if (isCommandNotFound(error)) {
+            throw new Error(UV_MISSING_HINT, { cause: error });
+        }
+        throw error;
+    }
+}
+
 export function createLogger(tag) {
     return {
         info: (message) => process.stdout.write(`[${tag}] ${message}\n`),
