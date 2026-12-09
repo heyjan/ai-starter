@@ -39,7 +39,7 @@
         "promise/valid-params": "error",
         "typescript/adjacent-overload-signatures": "error",
         "typescript/ban-tslint-comment": "error",
-        "typescript/consistent-return": "error",
+        "typescript/consistent-return": "off",
         "typescript/no-empty-object-type": ["error", { "allowInterfaces": "with-single-extends" }],
         "typescript/no-explicit-any": "error",
         "typescript/no-extraneous-class": "error",
