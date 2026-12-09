@@ -4,7 +4,8 @@ import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
-import { createLogger, fileExists, findExistingFiles, runAsHook, runPnpm } from "./lib.mjs";
+import { createLogger, fileExists, findExistingFiles, runAsHook } from "./lib.mjs";
+import { runTypeScriptChecks } from "./typescript.mjs";
 
 const TAG = "node-toolchain";
 const PACKAGE_MANIFEST_NAME = "package.json";
@@ -31,6 +32,8 @@ const FORBIDDEN_LINTER_CONFIGS = [
     "eslint.config.ts",
     "eslint.config.mts",
     "eslint.config.cts",
+    "biome.json",
+    "biome.jsonc",
 ];
 
 export async function runNodeToolchainCheck({ rootDir = process.cwd() } = {}) {
@@ -58,14 +61,7 @@ export async function runNodeToolchainCheck({ rootDir = process.cwd() } = {}) {
         return 1;
     }
 
-    log.info("Running oxlint.");
-    const exitCode = await runPnpm(["exec", "oxlint", "--deny-warnings"], { cwd: rootDir });
-    if (exitCode !== 0) {
-        log.error("FAILED: oxlint reported issues or is not installed (`pnpm add -D oxlint`).");
-        return 1;
-    }
-
-    return 0;
+    return runTypeScriptChecks({ rootDir, log });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

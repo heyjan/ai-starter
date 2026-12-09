@@ -6,8 +6,17 @@ Use it as the baseline for documentation, conventions, and tooling so new work s
 
 ## Tooling
 
-- Node: `pnpm` + `oxlint` (`.oxlintrc.json`)
-- Python: `uv` + `ruff` (`ruff.toml`)
+- Node: `pnpm` + `oxlint` (`.oxlintrc.json`), type-aware rules and type checking via `oxlint --type-aware --type-check`; strict `tsconfig.base.json` to extend; `vue-tsc` for `.vue`
+- Python: `uv` + `ruff` (`ruff.toml`, annotations required) + `ty` for type checking
+
+Install the system tools (Node from `.node-version`, pnpm, uv). With [mise](https://mise.jdx.dev):
+
+```bash
+mise trust
+mise install
+```
+
+Without mise, install Node (version in `.node-version`), [pnpm](https://pnpm.io/installation), and [uv](https://docs.astral.sh/uv/getting-started/installation/) yourself. Everything else (oxlint, TypeScript, ruff, ty) is a project dependency installed by `pnpm install` / `uv sync`.
 
 Enable the pre-commit hook that enforces them:
 
