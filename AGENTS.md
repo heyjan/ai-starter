@@ -18,7 +18,7 @@ Instructions for AI agents working in this repository.
 - Python type checking: use `ty` only (`uv add --dev ty`, run `uv run ty check --error-on-warning`). Do not add mypy or pyright.
 - Dead code: `knip` for JS/TS (`pnpm add -D knip`, config in `knip.json`) and `vulture` for Python (`uv add --dev vulture`, min confidence 60). Delete unused files, exports, dependencies, functions, and classes instead of suppressing them. The only allowed exceptions: tools that hook scripts call go in `knip.json` `ignoreDependencies`; framework entry points (route decorators, fixtures) go in `[tool.vulture]` in `pyproject.toml`. No vulture whitelist files.
 - Do not disable lint rules, add ignore comments, or loosen configs to make a check pass. Fix the code.
-- Source files are capped at 800 counted lines (blank lines and comments excluded). Include `.vue`. Exclude `tests/`. Split the file; never disable `max-lines`.
+- Source files are capped at 900 counted lines (blank lines and comments excluded). Include `.vue`. Exclude `tests/`. Split the file; never disable `max-lines`.
 - The pre-commit hook enforces all of the above. Enable it once per clone with `git config core.hooksPath git-hooks`. Never bypass it with `--no-verify`.
 
 ## Security

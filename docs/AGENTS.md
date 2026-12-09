@@ -60,3 +60,9 @@ ADR files: `docs/adrs/NNNN-kebab-topic.md` (monotonic number, never reuse).
 - Do not mix layers: no architecture decisions in the PRD, no feature lists as a substitute for Arc42, no silent stack swaps instead of an ADR.
 - New or updated Markdown under `docs/` must include YAML frontmatter (see root `AGENTS.md`).
 - New product intent: interview with `.agents/skills/product-capability/SKILL.md` before writing PRD, Arc42, or ADR files. Do not invent answers.
+
+## CI and evals
+
+- CI (`.github/workflows/ci.yml`) runs the same scripts as `git-hooks/pre-commit`. Add a check to the hook and CI gets it; never add a check that only CI runs.
+- In CI, `branch-guard` is skipped (use branch protection on `main` instead) and `docs-frontmatter` checks every `docs/**/*.md` file, not only staged ones.
+- Once the product calls an LLM, add a golden dataset to CI: start with 20 to 50 curated examples covering core features, known failure modes, and edge cases. Add an example only when error analysis or monitoring confirms a new failure mode. A passing run is a smoke test, not proof of quality (Shankar & Husain, *Evals for AI Engineers*, ch. 9).

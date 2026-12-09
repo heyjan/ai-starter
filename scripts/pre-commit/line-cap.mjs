@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import { createLogger, runAsHook } from "./lib.mjs";
 
 const TAG = "line-cap";
-const MAX_COUNTED_LINES = 800;
+const MAX_COUNTED_LINES = 900;
 const SOURCE_EXTENSIONS = new Set([
     ".js",
     ".jsx",

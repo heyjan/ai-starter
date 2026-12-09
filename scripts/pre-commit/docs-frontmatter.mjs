@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
-import { createLogger, listStagedFiles, readStagedFile, runAsHook } from "./lib.mjs";
+import { createLogger, isCiRun, listStagedFiles, listTrackedFiles, readStagedFile, runAsHook } from "./lib.mjs";
 
 const TAG = "docs-frontmatter";
 const DOCS_PATHSPEC = "docs/**/*.md";
@@ -67,15 +69,18 @@ export function findFrontmatterProblems(content) {
 
 export async function runDocsFrontmatterCheck({ rootDir = process.cwd() } = {}) {
     const log = createLogger(TAG);
-    const files = await listStagedFiles(rootDir, [`:(glob)${DOCS_PATHSPEC}`]);
+    const allFiles = isCiRun();
+    const pathspecs = [`:(glob)${DOCS_PATHSPEC}`];
+    const files = allFiles ? await listTrackedFiles(rootDir, pathspecs) : await listStagedFiles(rootDir, pathspecs);
     if (files.length === 0) {
-        log.info("No staged Markdown under docs/; skipping.");
+        log.info(`No ${allFiles ? "" : "staged "}Markdown under docs/; skipping.`);
         return 0;
     }
 
+    const read = allFiles ? (file) => readFile(path.join(rootDir, file), "utf8") : (file) => readStagedFile(rootDir, file);
     let failed = false;
     for (const file of files) {
-        const problems = findFrontmatterProblems(await readStagedFile(rootDir, file));
+        const problems = findFrontmatterProblems(await read(file));
         for (const problem of problems) {
             log.error(`${file}: ${problem}`);
         }
