@@ -42,6 +42,20 @@ export async function listTrackedFiles(rootDir, pathspecs) {
     return stdout.split("\n").filter((line) => line.length > 0);
 }
 
+export async function listStagedFiles(rootDir, pathspecs) {
+    const { stdout } = await execFileAsync(
+        "git",
+        ["diff", "--cached", "--name-only", "--diff-filter=ACMR", "--", ...pathspecs],
+        { cwd: rootDir, maxBuffer: MAX_BUFFER },
+    );
+    return stdout.split("\n").filter((line) => line.length > 0);
+}
+
+export async function readStagedFile(rootDir, filePath) {
+    const { stdout } = await execFileAsync("git", ["show", `:${filePath}`], { cwd: rootDir, maxBuffer: MAX_BUFFER });
+    return stdout;
+}
+
 export async function captureCommand(command, args, { cwd = process.cwd() } = {}) {
     try {
         const { stdout, stderr } = await execFileAsync(command, args, { cwd, maxBuffer: MAX_BUFFER });
