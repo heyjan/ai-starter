@@ -31,7 +31,7 @@ Do not use this skill as the primary source for:
 - React composition, hooks, or rendering patterns as a product architecture
 - backend architecture or database layering (see Arc42 and ADRs)
 - REST contracts (see `.agents/skills/api-design/SKILL.md`)
-- auth, input, secrets, or sensitive features (see `.agents/skills/security-review/SKILL.md`)
+- auth, input, secrets, or sensitive features (see `.agents/skills/security-audit/SKILL.md`)
 - package managers, linters, and formatters (see "Tooling (mandatory)" in root `AGENTS.md`: pnpm + oxlint, uv + ruff)
 
 ## Code Quality Principles

@@ -1,1 +1,52 @@
 /example/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.npmrc.local
+credentials.json
+service-account*.json
+secrets.*
+
+# AI agent local state
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Node
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*~

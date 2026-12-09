@@ -17,7 +17,7 @@ See [Pi skills](https://pi.dev/docs/latest/skills).
 | Name | Use |
 | --- | --- |
 | `product-capability` | Interview, then write PRD / Arc42 / ADR |
-| `security-review` | Auth, input, secrets, APIs |
+| `security-audit` | Auth, input, secrets, APIs |
 | `coding-standards` | Naming, immutability, quality |
 | `api-design` | REST contracts |
 | `agent-introspection-debugging` | Failed or looping agent runs |

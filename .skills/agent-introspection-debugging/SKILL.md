@@ -29,7 +29,7 @@ Activate this skill for:
 Do not use this skill as the primary source for:
 - product intent (interview with `.agents/skills/product-capability/SKILL.md`)
 - REST contract design (`.agents/skills/api-design/SKILL.md`)
-- security review (`.agents/skills/security-review/SKILL.md`)
+- security review (`.agents/skills/security-audit/SKILL.md`)
 - runtime promises the current harness cannot enforce automatically
 
 ## Four-Phase Loop
@@ -142,7 +142,7 @@ Good pattern:
 
 ## After Recovery
 
-- If code changed: verify with tests or the smallest command that failed. For auth, input, secrets, or APIs, also follow `.agents/skills/security-review/SKILL.md`.
+- If code changed: verify with tests or the smallest command that failed. For auth, input, secrets, or APIs, also follow `.agents/skills/security-audit/SKILL.md`.
 - If the issue is decision ambiguity, not a technical failure: interview with `.agents/skills/product-capability/SKILL.md`.
 - If local state or docs disagree: re-read `docs/AGENTS.md` and the relevant Arc42 section or ADR. Do not invent a parallel spec.
 
