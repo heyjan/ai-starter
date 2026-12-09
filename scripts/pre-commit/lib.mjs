@@ -118,6 +118,10 @@ export async function runUv(args, options) {
     }
 }
 
+export function isCiRun() {
+    return process.env.CI === "true";
+}
+
 export function createLogger(tag) {
     return {
         info: (message) => process.stdout.write(`[${tag}] ${message}\n`),

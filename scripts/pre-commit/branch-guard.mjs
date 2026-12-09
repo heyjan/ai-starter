@@ -3,13 +3,18 @@
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
-import { captureCommand, createLogger, runAsHook } from "./lib.mjs";
+import { captureCommand, createLogger, isCiRun, runAsHook } from "./lib.mjs";
 
 const TAG = "branch-guard";
 const PROTECTED_BRANCHES = new Set(["main", "master"]);
 
 export async function runBranchGuard({ rootDir = process.cwd() } = {}) {
     const log = createLogger(TAG);
+
+    if (isCiRun()) {
+        log.info("CI run; skipping (branch protection on the server applies).");
+        return 0;
+    }
 
     const head = await captureCommand("git", ["rev-parse", "--verify", "--quiet", "HEAD"], { cwd: rootDir });
     if (head.code !== 0) {

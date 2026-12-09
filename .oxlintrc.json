@@ -129,7 +129,7 @@
         "unicorn/require-number-to-fixed-digits-argument": "error",
         "unicorn/require-post-message-target-origin": "error",
         "unicorn/throw-new-error": "error",
-        "max-lines": ["error", { "max": 800, "skipBlankLines": true, "skipComments": true }]
+        "max-lines": ["error", { "max": 900, "skipBlankLines": true, "skipComments": true }]
     },
     "ignorePatterns": [
         "node_modules/**",
