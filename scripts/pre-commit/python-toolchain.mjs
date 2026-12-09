@@ -4,7 +4,15 @@ import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
-import { createLogger, fileExists, findExistingFiles, isCommandNotFound, runAsHook, runCommand } from "./lib.mjs";
+import {
+    createLogger,
+    fileExists,
+    findExistingFiles,
+    isCommandNotFound,
+    runAsHook,
+    runCommand,
+    UV_MISSING_HINT,
+} from "./lib.mjs";
 
 const TAG = "python-toolchain";
 const PROJECT_MANIFEST_NAME = "pyproject.toml";
@@ -48,9 +56,7 @@ async function runUv(args, options) {
         return await runCommand("uv", args, options);
     } catch (error) {
         if (isCommandNotFound(error)) {
-            throw new Error("uv is not installed. See https://docs.astral.sh/uv/getting-started/installation/", {
-                cause: error,
-            });
+            throw new Error(UV_MISSING_HINT, { cause: error });
         }
         throw error;
     }

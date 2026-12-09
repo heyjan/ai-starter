@@ -55,30 +55,42 @@ export async function captureCommand(command, args, { cwd = process.cwd() } = {}
     }
 }
 
-export async function capturePnpm(args, options) {
-    try {
-        return await captureCommand("pnpm", args, options);
-    } catch (error) {
-        if (isCommandNotFound(error)) {
-            return captureCommand("corepack", ["pnpm", ...args], options);
-        }
-        throw error;
-    }
-}
 
 export function isCommandNotFound(error) {
     return Boolean(error && typeof error === "object" && "code" in error && error.code === "ENOENT");
 }
 
-export async function runPnpm(args, options) {
+
+export const PNPM_MISSING_HINT =
+    "pnpm is not installed. Run `mise install` (see mise.toml), or install pnpm: https://pnpm.io/installation";
+
+export const UV_MISSING_HINT =
+    "uv is not installed. Run `mise install` (see mise.toml), or install uv: https://docs.astral.sh/uv/getting-started/installation/";
+
+async function withPnpm(runner, args, options) {
     try {
-        return await runCommand("pnpm", args, options);
+        return await runner("pnpm", args, options);
+    } catch (error) {
+        if (!isCommandNotFound(error)) {
+            throw error;
+        }
+    }
+    try {
+        return await runner("corepack", ["pnpm", ...args], options);
     } catch (error) {
         if (isCommandNotFound(error)) {
-            return runCommand("corepack", ["pnpm", ...args], options);
+            throw new Error(PNPM_MISSING_HINT, { cause: error });
         }
         throw error;
     }
+}
+
+export function runPnpm(args, options) {
+    return withPnpm(runCommand, args, options);
+}
+
+export function capturePnpm(args, options) {
+    return withPnpm(captureCommand, args, options);
 }
 
 export function createLogger(tag) {
