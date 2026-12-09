@@ -4,15 +4,7 @@ import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
-import {
-    createLogger,
-    fileExists,
-    findExistingFiles,
-    isCommandNotFound,
-    runAsHook,
-    runCommand,
-    UV_MISSING_HINT,
-} from "./lib.mjs";
+import { createLogger, fileExists, findExistingFiles, runAsHook, runUv } from "./lib.mjs";
 
 const TAG = "python-toolchain";
 const PROJECT_MANIFEST_NAME = "pyproject.toml";
@@ -50,17 +42,6 @@ const CHECKS = [
         hint: "Fix the type errors (install with `uv add --dev ty`). Do not add ignore comments.",
     },
 ];
-
-async function runUv(args, options) {
-    try {
-        return await runCommand("uv", args, options);
-    } catch (error) {
-        if (isCommandNotFound(error)) {
-            throw new Error(UV_MISSING_HINT, { cause: error });
-        }
-        throw error;
-    }
-}
 
 export async function runPythonToolchainCheck({ rootDir = process.cwd() } = {}) {
     const log = createLogger(TAG);

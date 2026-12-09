@@ -8,6 +8,7 @@ Use it as the baseline for documentation, conventions, and tooling so new work s
 
 - Node: `pnpm` + `oxlint` (`.oxlintrc.json`), type-aware rules and type checking via `oxlint --type-aware --type-check`; strict `tsconfig.base.json` to extend; `vue-tsc` for `.vue`
 - Python: `uv` + `ruff` (`ruff.toml`, annotations required) + `ty` for type checking
+- Dead code: `knip` (`knip.json`) for JS/TS, `vulture` for Python
 
 Install the system tools (Node from `.node-version`, pnpm, uv). With [mise](https://mise.jdx.dev):
 
