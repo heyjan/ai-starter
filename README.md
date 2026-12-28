@@ -25,6 +25,17 @@ Enable the pre-commit hook that enforces them:
 git config core.hooksPath git-hooks
 ```
 
+## Pi
+
+Keep [`.pi/settings.json`](.pi/settings.json) when you copy or merge this starter into a new project. If the project already has Pi settings, merge the `packages` entries and keep its other settings.
+
+Run `pi` from the project root and approve project trust after reviewing the package list. Pi installs these pinned packages and their companions on the first trusted launch. No separate `pi install` is needed.
+
+- [pi-pstack-updated](https://github.com/heyjan/pi-pstack-updated): `/poteto-mode` adds coding playbooks, task checklists, and delegated work.
+- [pi-design](https://pi.dev/packages/@srobroek/pi-design?q=design): `/skill:design-guide` routes to Impeccable-based UI design, critique, polish, and accessibility checks.
+
+See the [Pi setup guide](.pi/README.md) for available workflows, browser and CLI requirements, and how to switch to the design package's reviewer agents.
+
 ## Claude Code
 
 - `CLAUDE.md` and `docs/CLAUDE.md` only import the matching `AGENTS.md` (`@AGENTS.md`). Edit `AGENTS.md`; never copy rules into `CLAUDE.md`.

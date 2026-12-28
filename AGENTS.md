@@ -36,6 +36,10 @@ Instructions for AI agents working in this repository.
 - For naming, readability, immutability, and code-quality review, follow `.agents/skills/coding-standards/SKILL.md`.
 - For REST contracts (resources, status codes, pagination, versioning), follow `.agents/skills/api-design/SKILL.md`.
 
+## UI and UX in Pi
+
+For UI design, implementation, or review in Pi, start with `/skill:design-guide` when available. It routes to the bundled Impeccable playbooks and supporting skills for tokens, microcopy, motion, and accessibility. See `.pi/README.md` for setup and commands.
+
 ## Documentation Rules (Docs-as-Code)
 
 - For PRD, Arc42, and ADRs, follow `docs/AGENTS.md`.

@@ -16,6 +16,7 @@ service-account*.json
 secrets.*
 
 # AI agent local state
+/.pi/npm/
 .claude/settings.local.json
 CLAUDE.local.md
 
